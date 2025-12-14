@@ -1,17 +1,23 @@
+// src/index.js
 import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter as Router } from 'react-router-dom';  // Import React Router
+import App from './App';  // Import your main App component
+import { ToastProvider } from './components/UI/ToastContext';
+import { AuthProvider } from './contexts/AuthContext';
+import './index.css';  // Include CSS styles (optional)
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+// React 18+ uses createRoot instead of ReactDOM.render
+const container = document.getElementById('root');
+const root = createRoot(container);
 root.render(
   <React.StrictMode>
-    <App />
+    <Router>
+      <AuthProvider>
+        <ToastProvider>
+          <App />
+        </ToastProvider>
+      </AuthProvider>
+    </Router>
   </React.StrictMode>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();

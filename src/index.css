@@ -1,13 +1,123 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Modern theme & base styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root{
+  --bg: #0f172a; /* slate-900 */
+  --card: #0b1220;
+  --muted: #94a3b8;
+  --accent: #7c3aed; /* purple-600 */
+  --accent-2: #fb7185; /* rose-400 */
+  --glass: rgba(255,255,255,0.04);
+  --radius: 12px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+*{box-sizing: border-box}
+html, body, #root { height: 100%; margin: 0; background: linear-gradient(180deg,#071026 0%, var(--bg) 100%); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color: #e6eef8 }
+
+.app-container{ max-width: 1100px; margin: 28px auto; padding: 20px }
+
+/* Header */
+.site-header{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 18px; padding:6px 0 }
+.brand-link{ display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit }
+.brand .logo{ width:48px; height:48px; border-radius:12px; background: linear-gradient(135deg,var(--accent),var(--accent-2)); display:inline-flex; align-items:center; justify-content:center; font-weight:800; color:white; box-shadow: 0 6px 18px rgba(124,58,237,0.12) }
+.brand-text{ display:flex; flex-direction:column }
+.brand-name{ font-weight:800 }
+.brand-sub{ font-size:0.85rem; color:var(--muted) }
+
+.menu-toggle{ background:transparent; border:0; color:var(--muted); display:none; align-items:center; padding:6px; border-radius:8px }
+.menu-toggle:focus{ outline:none; box-shadow: 0 0 0 3px rgba(124,58,237,0.18) }
+
+.main-nav{ display:flex; gap:12px; align-items:center }
+.main-nav a{ color:var(--muted); text-decoration:none; font-weight:700 }
+.main-nav a:hover{ color:#fff }
+.main-nav a.btn{ text-decoration:none }
+
+@media (max-width:720px){
+  .menu-toggle{ display:inline-flex }
+  .main-nav{ position:absolute; top:68px; left:12px; right:12px; display:flex; flex-direction:column; gap:8px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:12px; border-radius:10px; transform: translateY(-8px); opacity:0; pointer-events:none; transition: all 220ms ease }
+  .main-nav.open{ transform: translateY(0); opacity:1; pointer-events:auto }
+}
+
+/* Hero */
+.hero{ background: linear-gradient(90deg, rgba(124,58,237,0.12), rgba(251,113,133,0.06)); padding: 20px; border-radius: var(--radius); margin-bottom: 20px }
+.hero h1{ margin:0 0 6px 0; font-size: 1.6rem }
+.hero p{ margin:0; color:var(--muted) }
+
+/* Cards grid */
+.grid{ display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:18px }
+.card{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:12px; box-shadow: 0 6px 18px rgba(2,6,23,0.6); border:1px solid rgba(255,255,255,0.03) }
+.card{ transition: transform 220ms ease, box-shadow 220ms ease }
+.card:hover{ transform: translateY(-6px); box-shadow: 0 14px 30px rgba(2,6,23,0.75) }
+.hero{ animation: fadeInUp 420ms ease both }
+
+@keyframes fadeInUp{
+  from{ opacity:0; transform: translateY(6px) }
+  to{ opacity:1; transform: translateY(0) }
+}
+.card h3{ margin:0 0 6px 0 }
+.muted{ color:var(--muted); font-size:0.95rem }
+
+/* Sweet card specific */
+.sweet-card{ display:flex; flex-direction:column; overflow:hidden }
+.card-media{ position:relative; height:120px; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(124,58,237,0.06), rgba(251,113,133,0.03)) }
+.card-image{ width:100%; height:100%; object-fit:cover; display:block }
+.media-placeholder{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; opacity:0.9 }
+.price-badge{ position:absolute; right:10px; top:10px; background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; padding:6px 10px; border-radius:999px; font-weight:800; box-shadow: 0 8px 20px rgba(124,58,237,0.12) }
+.card-body{ padding:12px }
+
+@media (max-width:640px){ .card{ padding:12px } .card-media{ height:96px } }
+
+.actions{ display:flex; gap:8px; margin-top:10px }
+.btn{ padding:10px 14px; border-radius:10px; border:0; font-weight:700; cursor:pointer; display:inline-flex; gap:8px; align-items:center }
+.btn:focus{ outline:none; box-shadow: 0 6px 18px rgba(124,58,237,0.12), 0 0 0 3px rgba(124,58,237,0.12) }
+.btn-primary{ background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; box-shadow: 0 8px 24px rgba(124,58,237,0.12) }
+.btn-outline{ background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.06) }
+.btn-sm{ padding:6px 10px; font-size:0.9rem; border-radius:8px }
+.btn:disabled{ opacity:0.5; cursor:not-allowed }
+
+/* Forms */
+form{ display:flex; flex-direction:column; gap:10px; max-width:420px }
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], select{ background:var(--glass); border:1px solid rgba(255,255,255,0.04); padding:12px 14px; color: #e6eef8; border-radius:10px }
+input:focus, select:focus{ outline:none; box-shadow: 0 8px 20px rgba(124,58,237,0.06) }
+label{ font-size:0.9rem; color:var(--muted) }
+
+.form-card{ max-width:520px; padding:18px; margin:12px 0 }
+.form-card h2{ margin:0 0 6px 0 }
+.form-card p.muted{ margin:0 0 12px 0 }
+
+/* Footer small */
+.footer{ margin-top:24px; color:var(--muted); font-size:0.9rem; text-align:center }
+
+@media (max-width:640px){ .app-container{ padding:12px } .hero h1{ font-size:1.2rem } }
+
+/* Skeleton */
+.skeleton{ background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); height:100%; width:100%; border-radius:8px; animation: pulse 1200ms ease-in-out infinite }
+@keyframes pulse{ 0%{ opacity:0.9 } 50%{ opacity:0.5 } 100%{ opacity:0.9 } }
+
+/* Toasts */
+.toast-wrapper{ position:fixed; right:18px; top:18px; display:flex; flex-direction:column; gap:10px; z-index:1200 }
+.toast{ background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; padding:10px 14px; border-radius:10px; display:flex; gap:8px; align-items:center; box-shadow: 0 12px 40px rgba(2,6,23,0.6) }
+.toast .toast-msg{ font-weight:700 }
+.toast .toast-close{ background:transparent; border:0; color:rgba(255,255,255,0.9); font-weight:700; margin-left:8px; cursor:pointer }
+
+
+/* Add to index.css */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px;
+  background: linear-gradient(135deg, #7c3aed, #fb7185);
+  color: white;
+  border-radius: 12px;
+}
+
+.hero-left {
+  max-width: 60%;
+}
+
+.hero-right img {
+  width: 300px;
+  height: auto;
+  object-fit: contain;
 }
