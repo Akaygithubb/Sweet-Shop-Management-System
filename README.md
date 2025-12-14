@@ -1,190 +1,70 @@
-Sweet Shop Management System
-Table of Contents
+# Getting Started with Create React App
 
-Project Overview
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-Technologies Used
+## Available Scripts
 
-Features
+In the project directory, you can run:
 
-Installation Instructions
+### `npm start`
 
-How to Run the Project Locally
+Runs the app in the development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-Running Tests
+The page will reload when you make changes.\
+You may also see any lint errors in the console.
 
-AI Usage
+### `npm test`
 
-Licenses
+Launches the test runner in the interactive watch mode.\
+See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-Project Overview
+### `npm run build`
 
-The Sweet Shop Management System is a full-stack application designed to manage sweet inventory and sales. The system provides a backend API (RESTful) to manage authentication, user roles, inventory, and sales. The frontend is a single-page React application that interacts with the API to provide a dynamic and interactive user interface.
+Builds the app for production to the `build` folder.\
+It correctly bundles React in production mode and optimizes the build for the best performance.
 
-Backend Features:
+The build is minified and the filenames include the hashes.\
+Your app is ready to be deployed!
 
-User Authentication (Registration & Login)
+See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-Admin and User Role Management (with JWT-based authentication)
+### `npm run eject`
 
-CRUD operations for managing sweets in the inventory
+**Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
-Search functionality for filtering sweets by name, category, or price range
+If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-Inventory management with purchase and restock functionality (admin only)
+Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
-Frontend Features:
+You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
-User Registration and Login Forms
+## Learn More
 
-Admin Dashboard for managing sweets
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-Ability to view, edit, delete, and add sweets
+To learn React, check out the [React documentation](https://reactjs.org/).
 
-Search functionality for filtering sweets
+### Code Splitting
 
-Admin-specific controls to add new sweets and manage inventory
+This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
 
-Technologies Used
+### Analyzing the Bundle Size
 
-Frontend: React, JavaScript, HTML5, CSS3
+This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
 
-Backend: Node.js, Express.js
+### Making a Progressive Web App
 
-Database: PostgreSQL
+This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-Authentication: JWT (JSON Web Token)
+### Advanced Configuration
 
-API Testing: Jest, Supertest
+This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
 
-Styling: Custom CSS for layout and design
+### Deployment
 
-Features
-User Authentication:
+This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
 
-User Registration: Allows new users to register using their email and password.
+### `npm run build` fails to minify
 
-User Login: Allows registered users to log in and receive a JWT token for authentication.
-
-Role-Based Authentication: Admins can manage sweets, while regular users can view and purchase sweets.
-
-Sweets Management:
-
-Admin Features: Admins can add, edit, delete, and restock sweets.
-
-User Features: Users can view the list of sweets and purchase them. The "Purchase" button will be disabled if the quantity is 0.
-
-Inventory Management:
-
-Add Sweet: Admins can add new sweets to the inventory.
-
-Edit Sweet: Admins can edit existing sweet details.
-
-Delete Sweet: Admins can delete sweets from the inventory.
-
-Search and Filter:
-
-Users and Admins can search and filter sweets by name, category, and price range.
-
-Installation Instructions
-
-Clone the repository:
-
-git clone https://github.com/yourusername/sweet-shop-management-system.git
-cd sweet-shop-management-system
-
-
-Install dependencies:
-
-Backend:
-
-cd backend
-npm install
-
-
-Frontend:
-
-cd frontend
-npm install
-
-How to Run the Project Locally
-Backend:
-
-Make sure you have PostgreSQL installed and running locally.
-
-Create a .env file in the backend folder and define the following environment variables:
-
-DATABASE_URL=your-database-url
-JWT_SECRET=your-secret-key
-FRONTEND_URL=http://localhost:3000
-
-
-Run the backend server:
-
-cd backend
-npm run start
-
-
-The backend will be running on http://localhost:3000.
-
-Frontend:
-
-In the frontend folder, create a .env file and define the following:
-
-REACT_APP_API_URL=http://localhost:3000/api
-
-
-Run the frontend:
-
-cd frontend
-npm start
-
-
-The frontend will be running on http://localhost:3001.
-
-Running Tests
-
-The project includes tests for the backend API using Jest and Supertest.
-
-To run the backend tests:
-
-cd backend
-npm run test
-
-
-To run the frontend tests:
-
-cd frontend
-npm test
-
-AI Usage
-AI Tools Used:
-
-GitHub Copilot: Used to help generate boilerplate code for backend endpoints and frontend components, as well as assistance with writing unit tests.
-
-ChatGPT: Used to help structure the API and implement JWT authentication and role-based access control.
-
-How AI Was Used:
-
-GitHub Copilot: Assisted in writing basic routing for API endpoints, generating form components for adding sweets in the frontend, and provided code suggestions for handling errors.
-
-ChatGPT: Provided suggestions on implementing the JWT authentication flow, including token generation and role validation. Additionally, it was used for brainstorming and refining logic for handling user roles (admin vs regular user).
-
-Reflection on AI Usage:
-
-GitHub Copilot was a valuable tool for generating code snippets quickly, reducing development time. It helped ensure that repetitive tasks such as setting up forms, backend endpoints, and error handling were done efficiently.
-
-ChatGPT was especially helpful for understanding and implementing best practices for authentication and authorization. The AI was useful in generating the flow for JWT authentication and role-based access control, which are critical components of this project.
-
-Impact on Workflow: AI tools significantly enhanced productivity, allowing for faster development and debugging. However, manual code reviews were still necessary to ensure that the generated code met project-specific requirements.
-
-Licenses
-
-This project is licensed under the MIT License. See the LICENSE
- file for more information.
-
-Acknowledgments
-
-The inspiration for this project came from building a practical and fully functional admin panel to manage the sweets shop.
-
-The AI tools used helped in accelerating the development process by providing insights into implementation patterns.
+This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
